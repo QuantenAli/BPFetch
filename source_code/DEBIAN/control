@@ -1,0 +1,8 @@
+Package: bpfetch
+Version: 1.0
+Section: utils
+Priority: optional
+Architecture: all
+Maintainer: BloodyPuppy - https://github.com/quantenali
+Description: bpfetch is a simple system information fetcher written in bash
+

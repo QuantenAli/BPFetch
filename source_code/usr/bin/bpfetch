@@ -1,0 +1,28 @@
+#!/bin/bash
+
+RED="\033[31m"
+RESET="\033[0m"
+
+
+USER=$(whoami)
+HOST=$(hostname)
+OS=$(grep PRETTY_NAME /etc/os-release | cut -d '=' -f 2 | xargs)
+KERNEL=$(uname -r)
+UPTIME=$(uptime -p)
+SHELL_NAME=$(basename "$SHELL")
+CPU=$(grep -m1 "model name" /proc/cpuinfo | cut -d ':' -f 2 | xargs)
+RAM=$(free -h | awk '/Mem:/ {print $3 " / " $2}')
+
+# Ausgabe
+
+echo -e "${RED}"
+echo "                      $USER@$HOST"
+echo "  ██████╗ ██████╗     ----------------"
+echo "  ██╔══██╗██╔══██╗    OS:     $OS"
+echo "  ██████╔╝██████╔╝    Kernel: $KERNEL"
+echo "  ██╔══██╗██╔═══╝     Uptime: $UPTIME"
+echo "  ██████╔╝██║         Shell:  $SHELL_NAME"
+echo "  ╚═════╝ ╚═╝         CPU:    $CPU"
+echo "                      RAM:    $RAM"
+echo -e "${RESET}"
+
